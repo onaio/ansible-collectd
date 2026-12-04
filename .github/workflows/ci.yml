@@ -58,3 +58,13 @@ jobs:
           PY_COLORS: '1'
           ANSIBLE_FORCE_COLOR: '1'
           MOLECULE_DISTRO: ${{ matrix.distro }}
+
+  # Branch protection requires a check named "Test"; this job reports the result of every job above.
+  result:
+    name: Test
+    needs: [lint, test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless lint and every Molecule job passed
+        run: test "${{ needs.lint.result }}" = success && test "${{ needs.test.result }}" = success
