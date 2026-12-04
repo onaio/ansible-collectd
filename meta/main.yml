@@ -14,5 +14,6 @@ galaxy_info:
       versions:
         - jammy
         - noble
+        - resolute
 
 dependencies: []
